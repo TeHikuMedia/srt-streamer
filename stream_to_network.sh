@@ -4,7 +4,6 @@
 
 cd $HOME/srt-streamer/
 
-source .env
 SOURCE_IP=$(python3 calc_ip.py $AXIA_PORT)
 SEND_ADDR=$(python3 calc_ip.py 17011)
 
