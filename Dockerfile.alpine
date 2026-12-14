@@ -1,4 +1,4 @@
-from alpine:3.15.5
+from alpine:3.25
 
 RUN apk update
 RUN apk add --no-cache --upgrade bash
@@ -6,14 +6,20 @@ RUN apk add git
 RUN apk add ffmpeg
 RUN apk add python3
 RUN apk add iptables
+RUN apk add tzdata
+
+ENV TZ=Pacific/Auckland
 
 RUN mkdir /opt/stream
 WORKDIR /opt/stream
 
 COPY stream_to_ice.sh .
+COPY record_stream.sh .
 COPY source.sdp .
 COPY calc_ip.py .
 
 RUN chmod a+x stream_to_ice.sh
+RUN chmod a+x record_stream.sh
 
-CMD bash /opt/stream/stream_to_ice.sh
+ENTRYPOINT ["bash"]
+CMD ["stream_to_ice.sh"]

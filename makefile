@@ -53,3 +53,13 @@ docker-run:
 	--env ICE_URL \
 	--env ICE_PORT \
 	axia_streamer
+
+docker-run-recorder:
+	mkdir data || true
+	docker stop livewire-recorder || true
+	docker rm livewire-recorder || true
+	docker run \
+	--env AXIA_PORT \
+	--volume ./data:/data/ \
+	--name livewire-recorder \
+	axia_streamer record_stream.sh
