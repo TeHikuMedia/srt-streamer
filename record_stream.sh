@@ -18,7 +18,7 @@ cat /tmp/stream_to_ice.sdp
 #     "/data/%Y-%m-%d-%H%M.ogg"
 
 ffmpeg \
-    -loglevel debug \
+    -rtsp_transport tcp \
     -protocol_whitelist file,rtp,udp \
     -buffer_size 1024000 \
     -i /tmp/stream_to_ice.sdp \
