@@ -1,5 +1,5 @@
 TYPE=alpine
-VERSION=1.0
+VERSION=1.1
 
 foo:
 	@echo "bar"
