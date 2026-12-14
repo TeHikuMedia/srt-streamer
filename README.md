@@ -1,9 +1,10 @@
-# Axia Livewire AoiP to Icecast2
+# Axia Livewire AoiP to Icecast2, Recordings, etc.
 
-Stream an Axia Livewire AoIP source to icecast2.
+Stream an Axia Livewire AoIP source to icecast2. Or record a livewire source to disk.
 
 ## tl;dr
 
+*Axia to Icecast*
 ```bash
 docker pull kmahelona/axia-to-icecast
 docker run -d \
@@ -17,6 +18,18 @@ docker run -d \
   -e ICE_PASS=pass \
   -e ICE_PORT=8000 \
   kmahelona/axia-to-icecast
+```
+
+*Record Axia to Disk*
+```bash
+docker pull kmahelona/axia-to-icecast
+docker run -d \
+  --restart always \
+  --network="host" \
+  --name axia_to_icecast \
+  -e AXIA_PORT=16701 \
+  --volume ./data:/data/ \
+  kmahelona/axia-to-icecast record_stream.sh
 ```
 
 What's happening:
