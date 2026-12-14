@@ -1,4 +1,5 @@
 TYPE=alpine
+VERSION=1.0
 
 foo:
 	@echo "bar"
@@ -27,7 +28,7 @@ docker-build:
 	-f Dockerfile.$(TYPE) . -t axia_streamer
 
 docker-push:
-	docker buildx build -f Dockerfile.$(TYPE) . -t docker.io/kmahelona/axia-to-icecast --platform linux/amd64,linux/arm64 --push
+	docker buildx build -f Dockerfile.$(TYPE) . -t docker.io/kmahelona/axia-to-icecast:$(VERSION) --platform linux/amd64,linux/arm64 --push
 
 docker-interact:
 	docker run \
